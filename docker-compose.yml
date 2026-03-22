@@ -1,0 +1,73 @@
+version: '3.9'
+
+services:
+  # ─── PostgreSQL ─────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: neuraldash-postgres
+    environment:
+      POSTGRES_DB:       neuraldash
+      POSTGRES_USER:     neuraldash
+      POSTGRES_PASSWORD: neuraldash_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Schema is applied automatically on first run
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U neuraldash"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ─── API ────────────────────────────────────────────────────────────────────
+  api:
+    build:
+      # Context must be monorepo root so Dockerfile can access packages/types
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: neuraldash-api
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV:           development
+      PORT:               4000
+      DATABASE_URL:       postgresql://neuraldash:neuraldash_dev@postgres:5432/neuraldash
+      JWT_SECRET:         dev_jwt_secret_must_be_at_least_32_characters_long
+      JWT_REFRESH_SECRET: dev_refresh_secret_must_be_at_least_32_characters_!!
+      CORS_ORIGINS:       http://localhost:3000
+      BCRYPT_ROUNDS:      10
+      UPLOAD_DIR:         /tmp/neuraldash-uploads
+      MAX_FILE_SIZE:      52428800
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./apps/api/src:/app/apps/api/src
+      - ./packages/types/src:/app/packages/types/src
+    command: npm run dev
+
+  # ─── Web ────────────────────────────────────────────────────────────────────
+  web:
+    build:
+      # Context must be monorepo root so Dockerfile can access packages/types
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: neuraldash-web
+    ports:
+      - "3000:3000"
+    environment:
+      # In Docker, the browser talks to localhost:4000 (port-forwarded from the api container)
+      NEXT_PUBLIC_API_URL: http://localhost:4000/api/v1
+      NEXT_PUBLIC_WS_URL:  http://localhost:4000
+    depends_on:
+      - api
+    volumes:
+      - ./apps/web/src:/app/apps/web/src
+      - ./packages/types/src:/app/packages/types/src
+    command: npm run dev
+
+volumes:
+  postgres_data:
+

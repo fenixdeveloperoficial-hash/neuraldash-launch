@@ -1,0 +1,1 @@
+export { HeatmapWidget } from './SpecialWidgets';

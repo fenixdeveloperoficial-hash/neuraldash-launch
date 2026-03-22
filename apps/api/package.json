@@ -1,0 +1,46 @@
+{
+  "name": "@neuraldash/api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev":        "tsx watch src/server.ts",
+    "build":      "tsc -p tsconfig.json",
+    "start":      "node dist/server.js",
+    "db:migrate": "node-pg-migrate up",
+    "db:seed":    "tsx ../../database/seeds/index.ts",
+    "lint":       "eslint src --ext .ts"
+  },
+  "dependencies": {
+    "express":           "^4.19.0",
+    "pg":                "^8.12.0",
+    "bcryptjs":          "^2.4.3",
+    "jsonwebtoken":      "^9.0.2",
+    "zod":               "^3.23.0",
+    "cors":              "^2.8.5",
+    "helmet":            "^7.1.0",
+    "express-rate-limit":"^7.3.0",
+    "morgan":            "^1.10.0",
+    "multer":            "^1.4.5-lts.1",
+    "papaparse":         "^5.4.0",
+    "socket.io":         "^4.7.0",
+    "uuid":              "^10.0.0",
+    "node-pg-migrate":   "^7.8.0",
+    "@neuraldash/types": "*"
+  },
+  "devDependencies": {
+    "@types/express":     "^4.17.21",
+    "@types/pg":          "^8.11.6",
+    "@types/bcryptjs":    "^2.4.6",
+    "@types/jsonwebtoken":"^9.0.6",
+    "@types/cors":        "^2.8.17",
+    "@types/morgan":      "^1.9.9",
+    "@types/multer":      "^1.4.11",
+    "@types/uuid":        "^10.0.0",
+    "@types/node":        "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser":        "^7.0.0",
+    "eslint":             "^8.57.0",
+    "tsx":                "^4.16.0",
+    "typescript":         "^5.4.0"
+  }
+}

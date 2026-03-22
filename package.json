@@ -1,0 +1,24 @@
+{
+  "name": "neuraldash-studio",
+  "packageManager": "npm@11.9.0",
+  "packageManager": "npm@11.9.0",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "db:migrate": "npm -C apps/api run db:migrate",
+    "db:seed":    "npm -C apps/api run db:seed"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0",
+    "prettier": "^3.2.0",
+    "@types/node": "^20.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
